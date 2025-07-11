@@ -1,0 +1,46 @@
+# Git相关
+.git
+.gitignore
+.gitattributes
+
+# 文档
+README.md
+*.md
+docs/
+
+# 开发工具
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+
+# 缓存文件
+.cache/
+__pycache__/
+*.pyc
+*.pyo
+
+# 测试文件
+tests/
+test/
+*_test.py
+*.test.py
+
+# 环境文件
+.env
+.env.local
+.env.*.local
+
+# 其他不需要的文件
+.DS_Store
+Thumbs.db 
