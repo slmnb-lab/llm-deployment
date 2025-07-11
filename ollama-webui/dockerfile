@@ -30,7 +30,7 @@ RUN pip uninstall -y torch torchvision torchaudio && \
     chmod +x /app/backend/pullmodel.sh
 
 # 预置模型随镜像一起发布（放在最后以减少缓存失效）
-COPY ./ollama /root/.ollama
+COPY ./.ollama /root/.ollama
 
 # 设置容器启动命令
 CMD ["/app/backend/pullmodel.sh"]

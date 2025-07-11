@@ -5,7 +5,7 @@ set -e
 
 # 默认参数
 IMAGE_NAME="ollama-webui"
-TAG="latest"
+TAG="v$(date +%Y%m%d)"
 DEFAULT_MODEL="qwen3:30b-a3b"
 USE_OPTIMIZED=false
 
@@ -15,6 +15,10 @@ while [[ $# -gt 0 ]]; do
         -t|--tag)
             TAG="$2"
             shift 2
+            ;;
+        --latest)
+            TAG="latest"
+            shift
             ;;
         -n|--name)
             IMAGE_NAME="$2"
@@ -31,7 +35,8 @@ while [[ $# -gt 0 ]]; do
         -h|--help)
             echo "Usage: $0 [OPTIONS]"
             echo "Options:"
-            echo "  -t, --tag TAG        镜像标签 (默认: latest)"
+            echo "  -t, --tag TAG        镜像标签 (默认: v当前日期)"
+            echo "  --latest              使用latest标签"
             echo "  -n, --name NAME      镜像名称 (默认: ollama-webui)"
             echo "  -m, --model MODEL    默认模型 (默认: qwen3:30b-a3b)"
             echo "  -o, --optimized      使用优化版本Dockerfile"

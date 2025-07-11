@@ -1,6 +1,6 @@
 services:
   ollama-webui-qwen3:
-    image: harbor.suanleme.cn/docsify/ollama-webui-qwen3:v20250711
+    image: harbor.suanleme.cn/docsify/ollama-webui:v20250711
     build: .
     restart: unless-stopped
     deploy:
