@@ -1,6 +1,6 @@
 services:
   qwq:
-    image: harbor.suanleme.cn/xuwenzheng/qwen3:30b-a3b
+    image: harbor1.suanleme.cn/docsify/qwen3-32b:20250711
     build: .
     labels:
       - suanleme_0.http.port=11434

@@ -1,5 +1,4 @@
 FROM ollama/ollama
-ADD ollama_pull.sh .
-RUN chmod +x ollama_pull.sh && ./ollama_pull.sh
 
-
+# 将本地的.ollama目录中的内容复制到镜像的/root/.ollama
+COPY .ollama /root/.ollama
