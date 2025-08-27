@@ -1,4 +1,26 @@
 FROM ollama/ollama
 
-# 将本地的.ollama目录中的内容复制到镜像的/root/.ollama
-COPY .ollama /root/.ollama
+# 设置构建参数和环境变量
+ARG DEFAULT_MODEL=qwen3:32b
+ENV DEFAULT_MODEL=${DEFAULT_MODEL}
+ENV OLLAMA_HOST=0.0.0.0:11434
+
+# 复制文件并设置权限
+COPY .ollama /root/.ollama 2>/dev/null || true
+COPY ollama_pull.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/ollama_pull.sh
+
+# 在构建时下载默认模型（合并所有操作减少层数）
+RUN ollama serve & \
+    sleep 15 && \
+    for i in {1..30}; do \
+        curl -s http://localhost:11434 > /dev/null 2>&1 && break; \
+        [ $i -eq 30 ] && echo 'Error: Ollama service failed to start' && exit 1; \
+        sleep 1; \
+    done && \
+    echo "Pulling default model: $DEFAULT_MODEL" && \
+    ollama pull $DEFAULT_MODEL && \
+    pkill ollama
+
+EXPOSE 11434
+CMD ["/usr/local/bin/ollama_pull.sh"]
